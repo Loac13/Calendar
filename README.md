@@ -1,5 +1,13 @@
 # Racing Calendar V64
 
+## IMSA-only LMP2 2027 calendar
+
+Open the [IMSA LMP2 calendar](https://loac13.github.io/Calendar/imsa/) (separate installable iPhone app). This companion edition contains only the seven 2027 IMSA WeatherTech events where LMP2 is eligible, the mandatory Roar Before the 24, and a separate 24 Hours of Le Mans assignment from 30 May through 15 June 2027. Five of the seven races are IMSA Michelin Endurance Cup rounds.
+
+Official sources: [IMSA 2027 Sporting Regulations, Art. 8.2](https://www.imsa.com/wp-content/uploads/sites/32/2026/11/18/2027-IMSA-SPORTING-REGULATIONS-and-SSR-IWSC-Redline-111826.pdf), [IMSA competitor event dates](https://www.imsa.com/competitors/2027-imsa-weathertech-sportscar-championship-event-information/), and [Le Mans 2027](https://www.24h-lemans.com/en/news/95th-24-hours-of-le-mans-see-you-on-9-13-june-2027-60819). The Road America event uses the revised 5–8 August dates.
+
+This calendar uses its own device-local storage, independent of the existing full calendar. Cloud sync is not yet enabled for this companion edition. Export JSON backups from Settings and do not commit personal data to this public repository.
+
 Static, installable racing calendar for 2027–2036. Five tabs: Agenda, Calendar,
 Tariffs, Invoicing and Settings. Calendar → **Open full desktop calendar** retains
 the original editing, resizing, filters, holidays, family events, printing and ICS
