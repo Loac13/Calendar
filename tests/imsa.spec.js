@@ -19,14 +19,17 @@ test('2027 IMSA LMP2-only schedule and Le Mans dates', async ({page}) => {
   expect(summary.lm.end).toBe('2027-06-15');
   expect(summary.road.start).toBe('2027-08-05');
   expect(summary.road.end).toBe('2027-08-08');
-  await page.locator('#tabs [data-tab="calendar"]').click();
+  await expect(page.locator('#tabs [data-tab="calendar"]')).toHaveAttribute('aria-selected','true');
   await expect(page.locator('.month')).toHaveCount(12);
+  await expect(page.locator('.year-table-header')).toBeVisible();
+  await expect(page.locator('#months .event-bar')).toHaveCount(10);
   await expect(page.locator('.month').first.locator('h3')).toHaveText('January');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
 test('local editing, rates and invoicing survive reload', async ({page}) => {
   await page.goto('/imsa/');
+  await page.locator('#tabs [data-tab="agenda"]').click();
   await page.locator('#agenda [data-edit="ctmp"]').click();
   await page.locator('#workStart').fill('2027-07-08');
   await page.locator('#workEnd').fill('2027-07-12');
@@ -43,4 +46,21 @@ test('local editing, rates and invoicing survive reload', async ({page}) => {
   expect(state.assignments.ctmp.end).toBe('2027-07-12');
   expect(state.rates.imsa.work).toBe(300);
   expect(state.invoices[0]).toBe(1200.25);
+});
+
+test('original yearly grid remains usable on a narrow iPhone width', async ({page}) => {
+  await page.setViewportSize({width:320,height:700});
+  await page.goto('/imsa/');
+  const state=await page.evaluate(() => {
+    const outer=document.getElementById('months');
+    outer.scrollLeft=650;
+    const diff=Math.abs(outer.querySelector('.monthName').getBoundingClientRect().left-outer.getBoundingClientRect().left);
+    return {months:document.querySelectorAll('#months .month').length,scrollWidth:document.documentElement.scrollWidth,innerWidth:innerWidth,scrollLeft:outer.scrollLeft,stickyDiff:diff};
+  });
+  expect(state.months).toBe(12);
+  expect(state.scrollWidth).toBeLessThanOrEqual(state.innerWidth);
+  expect(state.scrollLeft).toBeGreaterThan(500);
+  expect(state.stickyDiff).toBeLessThan(4);
+  await page.locator('#months .event-bar[data-edit="roar"]').click();
+  await expect(page.locator('#editor')).toBeVisible();
 });
