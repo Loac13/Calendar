@@ -1,5 +1,5 @@
 /* Standalone IMSA LMP2 calendar cache, independent from the multi-series app. */
-const VERSION='imsa-lmp2-2027-v1';
+const VERSION='imsa-lmp2-2027-original-format-v2';
 const ASSETS=['./','./index.html','./manifest.webmanifest','../icon-192.png','../icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('imsa-lmp2-')&&k!==VERSION).map(k=>caches.delete(k)))),self.clients.claim()])));
