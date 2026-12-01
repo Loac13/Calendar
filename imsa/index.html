@@ -9,11 +9,48 @@
 <meta name="apple-mobile-web-app-title" content="IMSA LMP2">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icon-180.png">
-<title>IMSA LMP2 — 2027 Racing Calendar</title>
+<title>IMSA LMP2 2027 — Original Racing Calendar Layout</title>
 <style>
 :root{color-scheme:dark;--bg:#090e15;--surface:#121d2a;--surface2:#192839;--edge:#304052;--txt:#f2f6fa;--muted:#a3b5c5;--green:#63c8a5;--orange:#f0a95d;--blue:#77b7f3;--purple:#c7a6ee;--red:#ed9d8c}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}button,input,select{font:inherit}button{cursor:pointer}a{color:var(--blue)}.shell{width:min(1180px,100%);margin:auto;padding:0 20px 60px}.mast{padding:30px 0 23px;display:flex;align-items:flex-start;justify-content:space-between;gap:15px;flex-wrap:wrap;border-bottom:1px solid var(--edge)}.overline{text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:800;color:var(--green)}h1{font-size:clamp(29px,4vw,47px);line-height:1.05;letter-spacing:-.04em;margin:8px 0 9px}h2{font-size:20px;margin:0 0 8px}h3{font-size:16px;margin:0}.muted{color:var(--muted)}.lead{margin:0;color:var(--muted);max-width:760px}.yearbox{background:#1b2b38;border:1px solid var(--edge);padding:10px 18px;border-radius:12px;font-size:27px;font-weight:800;min-width:100px;text-align:center}.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}.metric{border:1px solid var(--edge);background:var(--surface);padding:17px;border-radius:15px;min-width:0}.metric b{display:block;font-size:clamp(28px,3vw,40px);font-variant-numeric:tabular-nums;line-height:1.1}.metric span{display:block;color:var(--muted);margin-top:7px;text-transform:uppercase;letter-spacing:.06em;font-weight:750;font-size:10px}.tabs{position:sticky;top:0;z-index:20;background:#0a1119f2;backdrop-filter:blur(16px);display:flex;gap:5px;padding:8px 0;border-bottom:1px solid var(--edge);overflow-x:auto;scrollbar-width:none}.tabs button{white-space:nowrap;min-height:44px;background:transparent;color:var(--muted);border:0;border-radius:11px;padding:9px 16px;font-weight:750}.tabs button[aria-selected="true"]{background:#245d4e;color:white}.section{padding:24px 0}.section[hidden]{display:none}.section-note{color:var(--muted);font-size:13px;margin:0 0 19px}.item-list{display:grid;gap:10px}.event{background:var(--surface);border:1px solid var(--edge);border-radius:16px;padding:17px;display:grid;grid-template-columns:5px minmax(0,1fr) auto;gap:14px;align-items:start}.stripe{height:100%;border-radius:9px;background:var(--orange)}.event.lemans .stripe{background:var(--purple)}.event.test .stripe{background:var(--blue)}.event.sprint .stripe{background:var(--green)}.event h3{margin:2px 0 6px;font-size:17px}.meta{color:var(--muted);font-size:13px}.event-sub{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px}.pill{display:inline-flex;border:1px solid #536576;align-items:center;border-radius:7px;font-size:10px;font-weight:800;padding:3px 7px;letter-spacing:.04em;text-transform:uppercase}.pill.endurance{border-color:#b67d43;color:#ffc581}.pill.lemans{border-color:#9271c8;color:#d9b8ff}.pill.test{color:#a7d6ff}.pill.sprint{border-color:#4c977e;color:#a6f1d2}.event-edit{background:#203447;color:#e5f1fb;border:1px solid #456076;border-radius:10px;min-height:43px;padding:8px 13px;font-weight:750}.event-edit:hover,.soft-btn:hover{background:#29445b}.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:12px;margin-bottom:15px}.legend i{width:9px;height:9px;display:inline-block;border-radius:50%;margin-right:5px}.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.month{border:1px solid var(--edge);background:var(--surface);border-radius:16px;padding:15px;min-width:0}.month-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:11px}.month-head h3{font-size:20px}.month-head small{color:var(--muted);font-size:11px}.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.weekdays span{text-align:center;color:#889fb0;font-size:10px;font-weight:850;margin-bottom:6px}.day{position:relative;min-height:36px;border-radius:7px;background:#1b2b3a;color:#d9e3eb;border:1px solid transparent;text-align:center;display:flex;align-items:flex-start;justify-content:center;padding-top:5px;font-size:12px}.day.weekend{background:#222735}.day.blank{background:transparent}.dots{position:absolute;bottom:5px;left:2px;right:2px;display:flex;justify-content:center;gap:3px}.dots i{display:inline-block;width:5px;height:5px;border-radius:50%}.day.active{border-color:#476278}.month-events{display:grid;gap:7px;margin-top:13px}.month-event{border:1px solid #314559;border-radius:9px;padding:8px 10px;background:#172536;min-width:0;display:block;text-align:left;width:100%;color:var(--txt)}.month-event b{font-size:12px;display:block;white-space:normal}.month-event small{font-size:11px;color:var(--muted)}.month-event:hover{border-color:#619a9e}.field,.form-grid label{display:flex;flex-direction:column;gap:5px;color:#cad5df;font-size:13px;font-weight:700}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.form-grid input,.field input,.form-grid select{width:100%;background:#0d1722;color:var(--txt);padding:11px;border:1px solid #526374;border-radius:9px;min-height:45px;font-size:16px}.form-grid input:focus,.field input:focus{outline:2px solid #63c8a5;outline-offset:1px}.panel{padding:17px;border-radius:15px;border:1px solid var(--edge);background:var(--surface);margin-bottom:13px}.panel h3{margin:0 0 12px}.buttons{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.soft-btn,.primary-btn{min-height:43px;border-radius:10px;padding:10px 14px;font-weight:750}.soft-btn{background:var(--surface2);color:var(--txt);border:1px solid #526374}.primary-btn{background:#287b62;color:white;border:1px solid #4ea88c}.finance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.finance-item{border:1px solid var(--edge);padding:12px;border-radius:11px;background:#162434}.finance-item label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.finance-item input{width:100%;min-height:44px;padding:8px 10px;background:#0e1925;color:var(--txt);border:1px solid #526374;border-radius:8px;font-size:16px}.small{font-size:12px;color:var(--muted)}.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:15px 0}.total{padding:13px;border:1px solid #42605c;border-radius:11px;background:#162b2a}.total b{display:block;font-size:23px;overflow-wrap:anywhere}.total small{color:var(--muted)}.notice{border-left:3px solid #8da3b4;padding:9px 14px;background:#13202c;border-radius:4px;color:#cedbe4;margin:16px 0}.source{font-size:12px;color:var(--muted)}.modal{position:fixed;inset:0;z-index:60;background:#000b;display:flex;align-items:center;justify-content:center;padding:15px}.modal[hidden]{display:none}.modal-inner{border:1px solid #506477;background:#152231;width:min(540px,100%);max-height:90dvh;overflow-y:auto;border-radius:18px;padding:20px}.modal-header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.close{font-size:25px;line-height:1;background:transparent;color:#dae5f1;border:0;min-width:42px;min-height:42px}.modal small{color:var(--muted)}.form-grid{margin-top:18px}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:70;border:1px solid #3b7262;border-radius:12px;background:#12372e;padding:12px 19px;color:white;max-width:95vw;box-shadow:0 10px 35px #0008}.toast[hidden]{display:none}.footer{border-top:1px solid var(--edge);padding:20px 0;color:var(--muted);font-size:12px;margin-top:20px}button:focus-visible{outline:2px solid var(--green);outline-offset:2px}@media (max-width:850px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:600px){.shell{padding:0 14px 40px}.mast{padding:22px 0 19px}.summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{padding:13px}.metric b{font-size:33px}.tabs button{padding:10px 13px}.months{grid-template-columns:1fr}.day{min-height:39px}.finance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.totals{grid-template-columns:1fr}.event{grid-template-columns:4px minmax(0,1fr);gap:10px;padding:14px}.event-edit{grid-column:2;justify-self:start;margin-top:4px}.form-grid{grid-template-columns:1fr}.yearbox{font-size:20px}.section{padding:19px 0}}
 @media print{body{background:white;color:black}.shell{width:100%;padding:0}.tabs,.event-edit,.buttons,#actionTools,.toast,.modal{display:none!important}.metric,.panel,.event,.month{break-inside:avoid;background:white;color:black;border:1px solid #aaa}.month{min-width:0}.months{grid-template-columns:repeat(3,minmax(0,1fr))}.section[hidden]{display:none!important}.section:not(#section-calendar){display:none!important}#section-calendar{display:block!important}.day{color:#222;background:#fafafa}.month-event{background:#eee;color:#222}.section-note,.meta,.muted{color:#555}}
+
+/* ORIGINAL RACING CALENDAR FORMAT — consecutive month rows, not independent month cards */
+.year-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.year-nav label{font-size:12px;font-weight:800;color:#d4dfeb;display:flex;align-items:center;gap:8px}
+.year-nav select{background:#1b2735;color:#f0f4fa;border:1px solid #526274;border-radius:6px;min-height:42px;padding:7px 10px;max-width:230px}
+.nav-hint{font-size:12px;color:#a6bad1}
+#months.months.year-scroll{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%;width:100%;border:1px solid #46505c;border-radius:2px;background:#11161d;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-color:#50687f #0b1118}
+.year-table{width:1110px;min-width:1110px;background:#11161d;color:#eef3f8;font-family:Arial,Helvetica,sans-serif}
+.year-table-header{display:grid;grid-template-columns:118px 1fr;background:#1f6f43;min-height:58px;border-bottom:1px solid #46505c;color:white}
+.year-table-header strong{font-size:30px;font-weight:900;padding:8px 11px;letter-spacing:-.03em}
+.year-table-header span{display:flex;justify-content:center;align-items:center;font-size:15px;letter-spacing:.08em;font-weight:900}
+#months .month{display:grid;grid-template-columns:118px repeat(31,32px);grid-template-rows:24px 28px 29px 29px;position:relative;width:1110px;min-width:1110px;background:#11161d;border:none;border-bottom:1px solid #46505c;border-radius:0;padding:0;gap:0;overflow:visible}
+#months .month h3.monthName{position:sticky;left:0;grid-column:1;grid-row:1/5;z-index:5;display:flex;justify-content:center;align-items:center;background:#151b23;border-right:1px solid #46505c;margin:0;font-size:20px;letter-spacing:-.025em;font-weight:900;color:#f2f6fa;box-shadow:1px 0 0 #46505c;white-space:nowrap}
+#months .weekday-cell,#months .date-cell,#months .lane-cell{display:flex;justify-content:center;align-items:center;min-width:0;border-right:1px solid #303945;border-bottom:1px solid #46505c;font-weight:800}
+#months .weekday-cell{grid-row:1;font-size:12px;background:#161c25;color:#d7e3ed}
+#months .date-cell{grid-row:2;font-size:15px;color:white;background:#141a22;font-variant-numeric:tabular-nums}
+#months .lane-cell{font-size:9px;min-height:29px;background:#11161d;color:#92a2b3}
+#months .sat{background:#18222b}
+#months .sun{background:#211d28}
+#months .mon{background:#1b2028}
+#months .invalid{background:#090c10;color:#455260}
+#months .event-bar{display:flex;align-items:center;justify-content:center;margin:2px 1px;border:1px solid #f1f5fa66;border-radius:2px;padding:0 4px;position:relative;z-index:3;min-width:0;min-height:24px;color:#0b141c;text-shadow:0 1px #ffffff35;font-size:12px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:clip;box-shadow:inset 3px 0 #fff7,inset -3px 0 #fff7;cursor:pointer}
+#months .event-bar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:900;pointer-events:none}
+#months .event-bar.endurance{background:#e8a24e}
+#months .event-bar.sprint{background:#66c9a6}
+#months .event-bar.test{background:#77b7f3}
+#months .event-bar.lemans{background:#b89be5}
+#months .event-bar:focus-visible{outline:2px solid white;outline-offset:2px;z-index:10}
+#months .event-bar:hover{filter:brightness(1.13);z-index:4}
+#months .event-bar.short b{font-size:10px}
+.year-key{display:flex;justify-content:center;gap:22px;align-items:center;background:#19222d;padding:7px 8px;color:#d3dce6;font-size:11px;font-weight:800;border-top:1px solid #46505c}
+.year-key span:before{content:'';display:inline-block;width:10px;height:7px;vertical-align:1px;margin-right:5px;border-radius:1px;background:var(--orange)}
+.year-key span:last-child:before{background:var(--purple)}
+@media (max-width:600px){.nav-hint{font-size:11px}.year-table-header{grid-template-columns:118px 1fr}.year-table-header strong{font-size:24px;padding-top:12px}.year-table-header span{font-size:12px}#months.months.year-scroll{margin-left:0;margin-right:0}#months .month h3.monthName{font-size:18px}}
+@page{size:A4 landscape;margin:6mm}
+@media print{body{color:black}.year-nav,.nav-hint{display:none!important}#months.months.year-scroll{overflow:visible!important;border:0!important}#months .year-table{zoom:.79}#months .month{break-inside:avoid}#months .event-bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}#months .monthName{color:white}}
+
 </style>
 </head>
 <body>
@@ -29,14 +66,17 @@
   <div class="metric"><b id="countDays">—</b><span>Scheduled days incl. Roar / Le Mans</span></div>
 </div>
 <nav class="tabs" aria-label="Calendar pages" id="tabs">
-  <button type="button" data-tab="agenda" aria-selected="true">Agenda</button>
-  <button type="button" data-tab="calendar" aria-selected="false">Calendar</button>
+  <button type="button" data-tab="agenda" aria-selected="false">Agenda</button>
+  <button type="button" data-tab="calendar" aria-selected="true">Calendar</button>
   <button type="button" data-tab="tariffs" aria-selected="false">Tariffs</button>
   <button type="button" data-tab="invoices" aria-selected="false">Invoicing</button>
   <button type="button" data-tab="settings" aria-selected="false">Settings</button>
 </nav>
-<section class="section" id="section-agenda"><p class="section-note">Official event windows are fixed; your personal work/travel dates can be adjusted with Edit. The Roar is mandatory for cars entered at Daytona.</p><div id="agenda" class="item-list"></div></section>
-<section class="section" id="section-calendar" hidden><p class="section-note">Colored dots mark your scheduled work periods. Every month lists its events by name — tap one to change your work/travel window.</p><div class="legend"><span><i style="background:var(--orange)"></i>IMSA Endurance Cup</span><span><i style="background:var(--green)"></i>IMSA sprint</span><span><i style="background:var(--blue)"></i>Roar test</span><span><i style="background:var(--purple)"></i>Le Mans</span></div><div id="months" class="months"></div></section>
+<section class="section" id="section-agenda" hidden><p class="section-note">Official event windows are fixed; your personal work/travel dates can be adjusted with Edit. The Roar is mandatory for cars entered at Daytona.</p><div id="agenda" class="item-list"></div></section>
+<section class="section" id="section-calendar"><p class="section-note">Your original 12-month racing grid: one row per month, dates across the top and coloured event bars. On iPhone, swipe the grid sideways; the month names stay visible. Tap an event bar to edit your work/travel dates.</p>
+<div class="legend"><span><i style="background:var(--orange)"></i>IMSA Endurance Cup</span><span><i style="background:var(--green)"></i>IMSA sprint</span><span><i style="background:var(--blue)"></i>Roar test</span><span><i style="background:var(--purple)"></i>Le Mans</span></div>
+<div class="year-nav"><label for="jumpEvent">Jump to event <select id="jumpEvent"><option value="">Choose a race…</option></select></label><span class="nav-hint" id="dayHint">← Swipe the calendar left/right →</span></div>
+<div id="months" class="months year-scroll" role="region" aria-label="2027 IMSA LMP2 annual racing grid" tabindex="0"></div></section>
 <section class="section" id="section-tariffs" hidden><p class="section-note">Rates are optional and stored only on this device. Set them separately for IMSA and Le Mans.</p><div id="tariffFields"></div></section>
 <section class="section" id="section-invoices" hidden><p class="section-note">Actual invoiced amounts and a schedule-based projection are tracked separately. Nothing here is an official invoice.</p><div class="panel"><div class="field"><label for="annualLimit">Annual invoicing limit (€; leave 0 for no limit)</label><input id="annualLimit" type="number" min="0" step="0.01" inputmode="decimal"></div></div><div class="totals" id="totals"></div><div class="finance-grid" id="invoiceFields"></div></section>
 <section class="section" id="section-settings" hidden>
@@ -79,7 +119,45 @@ function caption(t){return {test:'Mandatory test',endurance:'Endurance Cup',spri
 function count(){return EVENTS.filter(e=>e.type==='endurance').length;}
 function updateCount(){const occupied=new Set();for(const e of EVENTS){const a=data.assignments[e.id];for(let dt=Date.parse(a.start+'T00:00:00Z');dt<=Date.parse(a.end+'T00:00:00Z');dt+=86400000)occupied.add(new Date(dt).toISOString().slice(0,10));}$('countDays').textContent=occupied.size;$('countEndurance').textContent=count();$('countRaces').textContent=EVENTS.filter(e=>e.type==='endurance'||e.type==='sprint').length;$('countSprint').textContent=EVENTS.filter(e=>e.type==='sprint').length;}
 function renderAgenda(){$('agenda').innerHTML=EVENTS.map(e=>{const a=data.assignments[e.id],edited=a.start!==e.start||a.end!==e.end;return `<article class="event ${e.type}"><div class="stripe"></div><div><span class="pill ${e.type}">${caption(e.type)}</span><h3>${esc(e.name)}</h3><div class="meta">Official: ${fmt(e.start)}–${fmt(e.end)} · ${esc(e.duration)}</div><div class="event-sub"><span class="meta">📍 ${esc(e.place)}</span><span class="meta"><b style="color:var(--txt)">${edited?'Your dates: ':'Planned dates: '}${fmt(a.start)}–${fmt(a.end)}</b> · ${nDays(a.start,a.end)} days</span></div>${e.detail?`<div class="small" style="margin-top:7px">${esc(e.detail)}</div>`:''}${a.note?`<div class="small" style="margin-top:7px">Your note: ${esc(a.note)}</div>`:''}</div><button class="event-edit" type="button" data-edit="${e.id}">Edit</button></article>`;}).join('');}
-function renderMonths(){let out='';for(let m=0;m<12;m++){const first=new Date(Date.UTC(YEAR,m,1)),nd=new Date(Date.UTC(YEAR,m+1,0)).getUTCDate(),weekday=(first.getUTCDay()+6)%7;const related=EVENTS.filter(e=>{const a=data.assignments[e.id];return a.start<=`${YEAR}-${String(m+1).padStart(2,'0')}-${String(nd).padStart(2,'0')}` && a.end>=`${YEAR}-${String(m+1).padStart(2,'0')}-01`;});let cells='';for(let i=0;i<weekday;i++)cells+='<div class="day blank" aria-hidden="true"></div>';for(let d=1;d<=nd;d++){const iso=`${YEAR}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,matching=EVENTS.filter(e=>{const a=data.assignments[e.id];return iso>=a.start&&iso<=a.end;});const weekend=[5,6].includes((weekday+d-1)%7);cells+=`<div class="day ${weekend?'weekend':''} ${matching.length?'active':''}" title="${matching.map(e=>esc(e.name)).join(' / ')}">${d}<span class="dots">${matching.slice(0,3).map(e=>`<i style="background:${color(e.type)}"></i>`).join('')}</span></div>`;}out+=`<article class="month"><div class="month-head"><h3>${M[m]}</h3><small>${related.length} event${related.length!==1?'s':''}</small></div><div class="weekdays">${['M','T','W','T','F','S','S'].map(s=>`<span>${s}</span>`).join('')}</div><div class="days">${cells}</div><div class="month-events">${related.length?related.map(e=>{const a=data.assignments[e.id];return `<button type="button" class="month-event" data-edit="${e.id}" style="border-left:3px solid ${color(e.type)}"><b>${esc(e.name)}</b><small>${fmt(a.start)}–${fmt(a.end)} · ${caption(e.type)}</small></button>`;}).join(''):'<span class="small">No LMP2 events</span>'}</div></article>`;} $('months').innerHTML=out;}
+function renderMonths(){
+  // Match the ORIGINAL desktop format: one horizontal timeline row per month,
+  // weekdays above dates, IMSA and Le Mans as coloured time bars.
+  const W=31, col=day=>day+1;
+  let out='<div class="year-table"><div class="year-table-header"><strong>Calendar '+YEAR+'</strong><span>IMSA LMP2 &nbsp; / &nbsp; LE MANS</span></div>';
+  const weekdays=['Su','Mo','Tu','We','Th','Fr','Sa'];
+  for(let m=0;m<12;m++){
+    const nd=new Date(Date.UTC(YEAR,m+1,0)).getUTCDate();
+    const mon=String(m+1).padStart(2,'0');
+    const monthStart=YEAR+'-'+mon+'-01', monthEnd=YEAR+'-'+mon+'-'+String(nd).padStart(2,'0');
+    out+='<section class="month" data-month="'+m+'" aria-label="'+M[m]+' '+YEAR+'"><h3 class="monthName">'+M[m]+'</h3>';
+    for(let d=1;d<=W;d++){
+      const valid=d<=nd, dayOfWeek=valid?new Date(Date.UTC(YEAR,m,d)).getUTCDay():-1;
+      const cls=dayOfWeek===6?' sat':dayOfWeek===0?' sun':dayOfWeek===1?' mon':'';
+      const dayClass=valid?'':' invalid';
+      out+='<span class="weekday-cell'+cls+dayClass+'" style="grid-column:'+col(d)+';grid-row:1">'+(valid?weekdays[dayOfWeek]:'')+'</span>';
+      out+='<span class="date-cell'+cls+dayClass+'" style="grid-column:'+col(d)+';grid-row:2">'+(valid?d:'')+'</span>';
+      for(const row of [3,4])out+='<span class="lane-cell'+cls+dayClass+'" style="grid-column:'+col(d)+';grid-row:'+row+'" aria-hidden="true"></span>';
+    }
+    for(const ev of EVENTS){
+      const a=data.assignments[ev.id];
+      if(a.start>monthEnd||a.end<monthStart)continue;
+      const from=a.start<monthStart?monthStart:a.start;
+      const to=a.end>monthEnd?monthEnd:a.end;
+      const f=Number(from.slice(-2)),t=Number(to.slice(-2));
+      const label={roar:'Roar',daytona:'DAYTONA 24H',sebring:'SEBRING 12H',lemans:'LE MANS 24H',watkins:'WATKINS GLEN 6H',ctmp:'CTMP',roadamerica:'ROAD AMERICA 6H',indianapolis:'INDIANAPOLIS',petit:'PETIT LE MANS 10H'}[ev.id]||ev.name;
+      const visible=(t-f+1)*32<105?(ev.id==='lemans'?'LM':ev.id==='daytona'?'24H':label.slice(0,5)):label;
+      const row=ev.type==='lemans'?4:3;
+      out+='<button type="button" class="event-bar '+ev.type+((t-f)<3?' short':'')+'" data-edit="'+ev.id+'" style="grid-column:'+col(f)+'/'+(col(t)+1)+';grid-row:'+row+'" title="'+esc(ev.name)+' — your work: '+esc(a.start)+' to '+esc(a.end)+'" aria-label="Edit '+esc(ev.name)+' assignment"><b>'+esc(visible)+'</b></button>';
+    }
+    out+='</section>';
+  }
+  out+='<div class="year-key"><span>IMSA LMP2</span><span>24H Le Mans</span></div></div>';
+  $('months').innerHTML=out;
+  const jump=$('jumpEvent');
+  if(jump && jump.options.length<2){
+    for(const ev of EVENTS){const opt=document.createElement('option');opt.value=ev.id;opt.textContent=ev.name;jump.appendChild(opt);}
+  }
+}
 function field(k,name,r){return `<label>${name}<input data-rate="${k}" data-kind="${r}" inputmode="decimal" type="number" step="0.01" min="0" max="1000000000" value="${data.rates[k][r]}"></label>`;}
 function renderTariffs(){$('tariffFields').innerHTML=['imsa','lemans'].map(k=>`<div class="panel"><h3>${k==='imsa'?'IMSA LMP2':'24 Hours of Le Mans'}</h3><div class="form-grid">${field(k,'Work €/day','work')}${field(k,'Travel €/day','travel')}${field(k,'Home €/day','home')}${field(k,'Home days/year','homeDays')}${field(k,'Rate coefficient','coefficient')}</div></div>`).join('');}
 function euro(n){return new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(n);}
@@ -104,6 +182,18 @@ function icsdt(s){return s.replace(/-/g,'');}function nextday(s){const d=new Dat
 $('exportIcs').onclick=()=>{let content=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Loac13//IMSA LMP2 2027//EN','CALSCALE:GREGORIAN'];for(const e of EVENTS){const a=data.assignments[e.id];content.push('BEGIN:VEVENT','UID:loac13-imsa-2027-'+e.id+'@calendar','DTSTAMP:20261201T000000Z','DTSTART;VALUE=DATE:'+icsdt(a.start),'DTEND;VALUE=DATE:'+icsdt(nextday(a.end)),'SUMMARY:'+icss(e.name),'DESCRIPTION:'+icss(e.duration+' | '+caption(e.type)+' | '+a.note),'LOCATION:'+icss(e.place),'END:VEVENT');}content.push('END:VCALENDAR');download('IMSA-LMP2-2027.ics',content.join('\r\n')+'\r\n','text/calendar;charset=utf-8');};
 $('printBtn').onclick=()=>{const btn=$('tabs').querySelector('[data-tab="calendar"]');btn.click();window.print();};
 $('resetBtn').onclick=()=>{if(!confirm('Restore the original event windows, tariffs and invoices for this separate IMSA calendar? Export a backup first.'))return;data=empty();save();refresh();show('Verified schedule restored');};
+$('jumpEvent').addEventListener('change',e=>{
+  const id=e.target.value;if(!id)return;
+  const ev=EVENTS.find(ev=>ev.id===id);
+  if(!ev)return;
+  const assigned=data.assignments[id];
+  const date=assigned.start;const month=Number(date.slice(5,7))-1;const day=Number(date.slice(8,10));
+  const scroll=$('months');
+  scroll.scrollLeft=Math.max(0,(day-1)*32-80);
+  const section=scroll.querySelector('.month[data-month="'+month+'"]');
+  if(section)section.scrollIntoView({block:'nearest',behavior:'smooth'});
+  scroll.scrollLeft=Math.max(0,(day-1)*32-80);
+});
 refresh();
 window.IMSA2027={events:EVENTS,state:()=>JSON.parse(JSON.stringify(data)),count,projection,validate};
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
