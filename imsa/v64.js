@@ -43,7 +43,7 @@
     if(tab==='tariffs') {
       $('ios-tariffs').innerHTML='<h2>Tariffs</h2><p>Rates apply across all years. Home days contribute to the annual projection only.</p>'+series.map(s=>{
         const row=document.querySelector(`[data-rate-series="${s}"]`);
-        return `<div class="ios-settings-card"><h3>${s}</h3><div class="v64-fields">`+[['clientWorkRate','Work €/day'],['clientTravelRate','Travel €/day'],['clientHomeDays','Home days/year'],['clientHomeRate','Home €/day'],['clientRateCoef','Coefficient']].map(([c,label])=>`<label>${label}<input type="number" min="0" max="1000000000" step="0.01" data-rate="${s}" data-field="${c}" value="${esc(row.querySelector('.'+c).value)}"></label>`).join('')+'</div></div>';
+        return `<div class="ios-settings-card"><h3>${s==='OTHER'?'Le Mans':s}</h3><div class="v64-fields">`+[['clientWorkRate','Work €/day'],['clientTravelRate','Travel €/day'],['clientHomeDays','Home days/year'],['clientHomeRate','Home €/day'],['clientRateCoef','Coefficient']].map(([c,label])=>`<label>${label}<input type="number" min="0" max="1000000000" step="0.01" data-rate="${s}" data-field="${c}" value="${esc(row.querySelector('.'+c).value)}"></label>`).join('')+'</div></div>';
       }).join('')+`<label>Tax (%)<input id="v64-tax" type="number" min="0" max="100" step="0.1" value="${esc($('taxRatePercent').value)}"></label>`;
     }
     if(tab==='invoicing') renderInvoices();
