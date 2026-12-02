@@ -1,0 +1,28 @@
+name: IMSA LMP2 UI regression
+on:
+  pull_request:
+    paths:
+      - "imsa/**"
+      - "tests/imsa.spec.js"
+      - ".github/workflows/imsa-ci.yml"
+  workflow_dispatch:
+jobs:
+  imsa-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Run IMSA original-feature browser tests
+        run: |
+          export CHROMIUM_PATH="$(find "$HOME/.cache/ms-playwright" -type f -name chrome -print -quit)"
+          if [ ! -x "$CHROMIUM_PATH" ]; then
+            export CHROMIUM_PATH="$(find "$HOME/.cache/ms-playwright" -type f -name chrome-headless-shell -print -quit)"
+          fi
+          test -x "$CHROMIUM_PATH"
+          npx playwright test tests/imsa.spec.js --reporter=line
