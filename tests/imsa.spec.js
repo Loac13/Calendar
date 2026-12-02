@@ -1,66 +1,41 @@
 const {test, expect} = require('@playwright/test');
-
-test('2027 IMSA LMP2-only schedule and Le Mans dates', async ({page}) => {
-  await page.goto('/imsa/');
-  await expect(page.locator('#countRaces')).toHaveText('7');
-  await expect(page.locator('#countEndurance')).toHaveText('5');
-  await expect(page.locator('#countSprint')).toHaveText('2');
-  await expect(page.locator('#countDays')).toHaveText('48');
-  await expect(page.locator('.event')).toHaveCount(9);
-  await expect(page.locator('#agenda')).toContainText('Roar Before the Rolex 24');
-  await expect(page.locator('#agenda')).toContainText('24 Hours of Le Mans — full assignment');
-  const summary=await page.evaluate(() => {
-    const ev=window.IMSA2027.events, s=window.IMSA2027.state();
-    return {omitted:['Long Beach','Laguna Seca','Detroit','VIR'].every(x=>!ev.some(e=>e.name.includes(x))),roar:ev.find(e=>e.id==='roar'),lm:s.assignments.lemans,road:ev.find(e=>e.id==='roadamerica')};
-  });
-  expect(summary.omitted).toBe(true);
-  expect(summary.roar.type).toBe('test');
-  expect(summary.lm.start).toBe('2027-05-30');
-  expect(summary.lm.end).toBe('2027-06-15');
-  expect(summary.road.start).toBe('2027-08-05');
-  expect(summary.road.end).toBe('2027-08-08');
-  await expect(page.locator('#tabs [data-tab="calendar"]')).toHaveAttribute('aria-selected','true');
-  await expect(page.locator('.month')).toHaveCount(12);
-  await expect(page.locator('.year-table-header')).toBeVisible();
-  await expect(page.locator('#months .event-bar')).toHaveCount(10);
-  await expect(page.locator('.month').first.locator('h3')).toHaveText('January');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+async function load(page){const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/imsa/');await page.waitForFunction(()=>window.calendarApp&&window.calendarV64);await expect(page.locator('#calendarOnly')).toBeVisible();return errors;}
+test('full V64 IMSA grid has 12 months and 8 LMP2 work blocks plus Le Mans',async({page})=>{
+ const errors=await load(page);
+ await expect(page.locator('#calendarOnly .month')).toHaveCount(12);
+ await expect(page.locator('#calendarOnly .laneCell[data-series="ELMS"]')).toHaveCount(0);
+ await expect(page.locator('#calendarOnly .laneCell[data-series="WEC"]')).toHaveCount(0);
+ const d=await page.evaluate(()=>calendarApp.runs());
+ expect(d.filter(e=>e.s==='IMSA')).toHaveLength(8);
+ expect(d.filter(e=>e.s==='OTHER')).toHaveLength(1);
+ expect(d.some(e=>e.name.includes('Le Mans')&&e.a==='2027-05-30'&&e.b==='2027-06-15')).toBe(true);
+ expect(errors).toEqual([]);
 });
-
-test('local editing, rates and invoicing survive reload', async ({page}) => {
-  await page.goto('/imsa/');
-  await page.locator('#tabs [data-tab="agenda"]').click();
-  await page.locator('#agenda [data-edit="ctmp"]').click();
-  await page.locator('#workStart').fill('2027-07-08');
-  await page.locator('#workEnd').fill('2027-07-12');
-  await page.locator('#editNote').fill('Extra data engineering day');
-  await page.getByRole('button',{name:'Save dates'}).click();
-  await page.locator('#tabs [data-tab="tariffs"]').click();
-  await page.locator('[data-rate="imsa"][data-kind="work"]').fill('300');
-  await page.locator('[data-rate="imsa"][data-kind="travel"]').fill('150');
-  await page.locator('#tabs [data-tab="invoices"]').click();
-  await page.locator('[data-invoice="0"]').fill('1200.25');
-  await page.reload();
-  const state=await page.evaluate(() => window.IMSA2027.state());
-  expect(state.assignments.ctmp.start).toBe('2027-07-08');
-  expect(state.assignments.ctmp.end).toBe('2027-07-12');
-  expect(state.rates.imsa.work).toBe(300);
-  expect(state.invoices[0]).toBe(1200.25);
+test('click cell, drag work segment, keep resize handles',async({page})=>{
+ await page.setViewportSize({width:1550,height:950});await load(page);
+ const cell=page.locator('#calendarOnly .laneCell[data-series="IMSA"][data-date="2027-04-03"]');await cell.click();await expect(cell).toHaveClass(/selected/);
+ const before=await page.evaluate(()=>[...calendarApp.snapshot().selected.IMSA].sort());
+ const bar=page.locator('#calendarOnly .bar.imsa.work').filter({hasText:'Sebring'}).first();await expect(bar).toBeVisible();
+ const b=await bar.boundingBox();const x=b.x+Math.min(50,b.width/2),y=b.y+b.height/2;
+ await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+68,y,{steps:10});await page.mouse.up();
+ const after=await page.evaluate(()=>[...calendarApp.snapshot().selected.IMSA].sort());expect(after).not.toEqual(before);
+ expect(await page.locator('#calendarOnly .bar.imsa.travel[data-run-start]').count()).toBeGreaterThan(0);
 });
-
-test('original yearly grid remains usable on a narrow iPhone width', async ({page}) => {
-  await page.setViewportSize({width:320,height:700});
-  await page.goto('/imsa/');
-  const state=await page.evaluate(() => {
-    const outer=document.getElementById('months');
-    outer.scrollLeft=650;
-    const diff=Math.abs(outer.querySelector('.monthName').getBoundingClientRect().left-outer.getBoundingClientRect().left);
-    return {months:document.querySelectorAll('#months .month').length,scrollWidth:document.documentElement.scrollWidth,innerWidth:innerWidth,scrollLeft:outer.scrollLeft,stickyDiff:diff};
-  });
-  expect(state.months).toBe(12);
-  expect(state.scrollWidth).toBeLessThanOrEqual(state.innerWidth);
-  expect(state.scrollLeft).toBeGreaterThan(500);
-  expect(state.stickyDiff).toBeLessThan(4);
-  await page.locator('#months .event-bar[data-edit="roar"]').click();
-  await expect(page.locator('#editor')).toBeVisible();
+test('horizontal scrolling works on iPhone width',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await load(page);
+ const scroll=await page.evaluate(()=>{const el=document.getElementById('calendarOnly');el.scrollLeft=750;return el.scrollLeft;});
+ expect(scroll).toBeGreaterThan(300);
+});
+test('previous standalone IMSA data migrates without removing backup',async({page})=>{
+ const dates={roar:['2027-01-22','2027-01-24'],daytona:['2027-01-27','2027-01-31'],sebring:['2027-03-17','2027-03-21'],lemans:['2027-05-30','2027-06-15'],watkins:['2027-06-24','2027-06-27'],ctmp:['2027-07-08','2027-07-12'],roadamerica:['2027-08-05','2027-08-08'],indianapolis:['2027-09-17','2027-09-19'],petit:['2027-10-06','2027-10-09']};
+ const old={version:1,assignments:Object.fromEntries(Object.entries(dates).map(([id,[start,end]])=>[id,{start,end,note:''}])),rates:{imsa:{work:330,travel:150,home:0,homeDays:0,coefficient:1},lemans:{work:440,travel:250,home:0,homeDays:0,coefficient:1}},invoices:Array(12).fill(0),limit:65000};old.invoices[0]=1234.56;
+ await page.addInitScript(payload=>localStorage.setItem('loac13-imsa-lmp2-2027-v1',JSON.stringify(payload)),old);
+ await load(page);
+ const d=await page.evaluate(()=>({state:calendarApp.snapshot(),backup:localStorage.getItem('loac13-imsa-lmp2-2027-v1')}));
+ expect(d.state.selected.IMSA).toContain('2027-07-08');
+ expect(d.state.rates.IMSA.work).toBe('330');
+ expect(d.state.rates.OTHER.work).toBe('440');
+ expect(d.state.v64.invoices['2027'][0]).toBe(1234.56);
+ expect(d.state.v64.annualLimit).toBe(65000);
+ expect(d.backup).toContain('1234.56');
 });
